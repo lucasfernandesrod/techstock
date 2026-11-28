@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block titulo %}Editar Equipamento{% endblock %}
+
+{% block conteudo %}
+    <h2>Editar Equipamento</h2>
+    <form method="POST">
+        {% include '_form_equipamento.html' %}
+        <button type="submit">Salvar Alterações</button>
+    </form>
+{% endblock %}

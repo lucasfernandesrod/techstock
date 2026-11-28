@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block titulo %}Alertas de Garantia{% endblock %}
+
+{% block conteudo %}
+    <h2>Equipamentos com Garantia Próxima do Fim</h2>
+    <p class="dica">Mostra os equipamentos cuja garantia termina nos próximos 30 dias.</p>
+    {% if not equipamentos %}
+        <p>Não há equipamentos com garantia próxima do fim.</p>
+    {% else %}
+        <div class="tabela">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>Categoria</th>
+                        <th>Quantidade</th>
+                        <th>Data Aquisição</th>
+                        <th>Garantia (meses)</th>
+                        <th>Fim da Garantia</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for e in equipamentos %}
+                    <tr>
+                        <td>{{ e.id }}</td>
+                        <td>{{ e.nome }}</td>
+                        <td>{{ e.categoria }}</td>
+                        <td>{{ e.quantidade }}</td>
+                        <td>{{ e.data_aquisicao|data }}</td>
+                        <td>{{ e.garantia_meses }}</td>
+                        <td>{{ e.fim_garantia()|data }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block titulo %}Adicionar Equipamento{% endblock %}
+
+{% block conteudo %}
+    <h2>Adicionar Novo Equipamento</h2>
+    <form method="POST" action="{{ url_for('adicionar') }}">
+        {% include '_form_equipamento.html' %}
+        <button type="submit">Adicionar Equipamento</button>
+    </form>
+{% endblock %}

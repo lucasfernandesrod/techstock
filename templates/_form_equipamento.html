@@ -1,0 +1,45 @@
+{# mesmo formulário pro cadastro e pra edição #}
+{% set e = equipamento %}
+
+<label for="id">ID</label>
+<input type="text" id="id" name="id" value="{{ e.id if e }}" {% if e %}readonly{% endif %} required />
+
+<label for="nome">Nome</label>
+<input type="text" id="nome" name="nome" value="{{ e.nome if e }}" required />
+
+<label for="categoria">Categoria</label>
+<select id="categoria" name="categoria" required>
+    <option value="">-- Selecione --</option>
+    {% for c in ['Notebook', 'Monitor', 'Teclado', 'Mouse', 'Impressora', 'Outro'] %}
+        <option value="{{ c }}" {% if e and e.categoria == c %}selected{% endif %}>{{ c }}</option>
+    {% endfor %}
+</select>
+
+<label for="quantidade">Quantidade</label>
+<input type="number" id="quantidade" name="quantidade" min="0" value="{{ e.quantidade if e }}" required />
+
+<label for="preco_compra">Preço de Compra (R$)</label>
+<input type="number" id="preco_compra" name="preco_compra" step="0.01" min="0" value="{{ e.preco_compra if e }}" required />
+
+<label for="preco_venda">Preço de Venda (R$)</label>
+<input type="number" id="preco_venda" name="preco_venda" step="0.01" min="0" value="{{ e.preco_venda if e }}" required />
+
+<label for="fornecedor">Fornecedor</label>
+<input type="text" id="fornecedor" name="fornecedor" value="{{ e.fornecedor if e }}" required />
+
+<label for="numero_serie">Número de Série</label>
+<input type="text" id="numero_serie" name="numero_serie" value="{{ e.numero_serie if e }}" required />
+
+<label for="status">Status</label>
+<select id="status" name="status" required>
+    <option value="">-- Selecione --</option>
+    {% for s in ['Novo', 'Usado', 'Em manutenção'] %}
+        <option value="{{ s }}" {% if e and e.status == s %}selected{% endif %}>{{ s }}</option>
+    {% endfor %}
+</select>
+
+<label for="data_aquisicao">Data de Aquisição</label>
+<input type="date" id="data_aquisicao" name="data_aquisicao" value="{{ e.data_aquisicao if e }}" required />
+
+<label for="garantia_meses">Garantia (meses)</label>
+<input type="number" id="garantia_meses" name="garantia_meses" min="0" value="{{ e.garantia_meses if e }}" required />

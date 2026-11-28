@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Login - TechStock</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+    <div class="container login">
+        <h2>Login - TechStock</h2>
+        {% if erro %}
+            <div class="error">{{ erro }}</div>
+        {% endif %}
+        <form method="POST" action="{{ url_for('login') }}">
+            <label for="username">Usuário</label>
+            <input type="text" id="username" name="username" required autofocus />
+
+            <label for="password">Senha</label>
+            <input type="password" id="password" name="password" required />
+
+            <button type="submit">Entrar</button>
+        </form>
+        <p class="dica">Acesso de demonstração: usuário <strong>admin</strong> e senha <strong>1234</strong></p>
+    </div>
+</body>
+</html>

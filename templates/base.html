@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block titulo %}{% endblock %} - TechStock</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+    <header>
+        <h1>TechStock - Controle de Estoque TI</h1>
+        <nav>
+            <a href="{{ url_for('index') }}">Estoque</a>
+            <a href="{{ url_for('adicionar') }}">Adicionar Equipamento</a>
+            <a href="{{ url_for('vender') }}">Registrar Venda</a>
+            <a href="{{ url_for('alertas') }}">Alertas de Garantia</a>
+            <a href="{{ url_for('historico') }}">Histórico</a>
+            <a href="{{ url_for('logout') }}">Sair</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        {% if erro %}
+            <div class="error">{{ erro }}</div>
+        {% endif %}
+        {% block conteudo %}{% endblock %}
+    </div>
+
+    <footer>
+        &copy; 2025 Controle de Estoque TI - TechStock
+    </footer>
+</body>
+</html>

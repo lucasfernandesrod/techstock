@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block titulo %}Estoque{% endblock %}
+
+{% block conteudo %}
+    <h2>Equipamentos em Estoque</h2>
+    {% if not produtos %}
+        <p>Nenhum equipamento cadastrado.</p>
+    {% else %}
+        <div class="tabela">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nome</th>
+                        <th>Categoria</th>
+                        <th>Quantidade</th>
+                        <th>Preço Venda</th>
+                        <th>Status</th>
+                        <th>Data Aquisição</th>
+                        <th>Garantia até</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in produtos %}
+                    <tr>
+                        <td>{{ p.id }}</td>
+                        <td>{{ p.nome }}</td>
+                        <td>{{ p.categoria }}</td>
+                        <td>{{ p.quantidade }}</td>
+                        <td>{{ p.preco_venda|dinheiro }}</td>
+                        <td>{{ p.status }}</td>
+                        <td>{{ p.data_aquisicao|data }}</td>
+                        <td>{{ p.fim_garantia()|data }}</td>
+                        <td class="acoes">
+                            <a href="{{ url_for('editar', id=p.id) }}">Editar</a>
+                            <form method="POST" action="{{ url_for('remover', id=p.id) }}"
+                                  onsubmit='return confirm({{ ("Remover " ~ p.nome ~ "?")|tojson }});'>
+                                <button type="submit" class="remover">Remover</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
+{% endblock %}
