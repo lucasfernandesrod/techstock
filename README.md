@@ -1,90 +1,47 @@
-# 🖥️ TechStock - Controle de Estoque TI
+# TechStock – Controle de Estoque de TI
 
-## Descrição
+Sistema web para gerenciamento de estoque de equipamentos de TI, desenvolvido em **Python com Flask** como projeto do curso Técnico em Informática.
 
-Este é um sistema web simples para gerenciamento de estoque de equipamentos, desenvolvido em Python com Flask. O sistema permite cadastrar, editar, remover e listar produtos, registrar vendas, controlar garantias e autenticar usuários.
+🔗 **Demonstração:** [link do Render]
+*(o primeiro acesso pode levar até 1 minuto para carregar)*
+🔑 **Acesso de demonstração:** usuário `admin` · senha `1234`
 
-**Autor:** Lucas Rodrigues Fernandes
-
----
+![Tela do sistema](docs/print-listagem.png)
 
 ## Funcionalidades
+- Cadastro, edição, remoção e listagem de equipamentos (categoria, quantidade, preços, fornecedor, número de série, status, aquisição e garantia)
+- Registro de vendas com atualização automática do estoque
+- Alertas de garantias próximas do vencimento
+- Histórico de movimentações de estoque
+- Login com proteção das páginas do sistema
+- Interface responsiva com templates Jinja2
 
-* Cadastro completo de equipamentos com detalhes como:
+## Tecnologias
+- Python 3
+- Flask e Jinja2
+- Sessões do Flask para autenticação
 
-  * Nome
-  * Categoria
-  * Quantidade
-  * Preços
-  * Fornecedor
-  * Número de série
-  * Status
-  * Dados de aquisição
-  * Garantia
-* Edição e remoção de produtos existentes
-* Listagem de produtos com dados formatados para fácil visualização
-* Registro de vendas com atualização automática do estoque
-* Monitoramento de garantias próximas ao vencimento com alertas
-* Sistema de login simples para autenticação e proteção das rotas
-* Interface web responsiva utilizando templates Jinja2
-* Histórico de movimentações de estoque para controle e análise
+## Estrutura do projeto
+O projeto segue uma separação inspirada no padrão MVC:
 
----
+| Arquivo | Responsabilidade |
+|---|---|
+| `model.py` | Classes de domínio (Equipamento, Movimentação, EstoqueModel, Usuário) e dados em memória |
+| `controller.py` | Regras de negócio e preparação dos dados para as telas |
+| `app.py` | Rotas, requisições, sessões e renderização das páginas |
+| `templates/` | Páginas HTML (login, cadastro, listagem, edição, alertas e vendas) |
 
-## Tecnologias Utilizadas
-
-* **Linguagem de Programação:** Python 3
-* **Framework Web:** Flask
-* **Template Engine:** Jinja2 (integrado ao Flask)
-* **Gerenciamento de Dados:** módulo `datetime` do Python
-* **Controle de Sessão:** sessões do Flask para autenticação simples
-
----
-
-## Estrutura do Projeto
-
-* `model.py` → Define as classes de domínio (`Equipamento`, `Movimentação`, `EstoqueModel`, `Usuário`) e realiza o gerenciamento dos dados em memória.
-* `controller.py` → Contém a lógica de negócio, manipula os dados do modelo e prepara informações para as visualizações.
-* `app.py` → Configura as rotas Flask, gerencia requisições HTTP, sessões e renderiza os templates.
-* `templates/` → Contém os arquivos HTML das páginas do sistema (login, cadastro, listagem, edição, alertas e vendas).
-
----
-
-## Como Executar
-
-### 1. Instale as dependências
-
+## Como executar localmente
 ```bash
-pip install flask
-```
-
-### 2. Execute o arquivo principal
-
-```bash
+pip install -r requirements.txt
 python app.py
 ```
+Acesse `http://127.0.0.1:5000/` e entre com o usuário de demonstração.
 
-### 3. Acesse no navegador
+## Limitações e próximos passos
+- Os dados ficam apenas em memória e são reiniciados quando o sistema é reiniciado
+- A autenticação é simples, voltada para demonstração
+- Melhorias planejadas: banco de dados, autenticação com senhas criptografadas e novos relatórios
 
-```bash
-http://127.0.0.1:5000/
-```
-
-### 4. Faça login com o usuário padrão
-
-| Usuário | Senha |
-| ------- | ----- |
-| admin   | 1234  |
-
----
-
-## Observações
-
-* Atualmente o sistema armazena os dados apenas em memória, sem persistência em banco de dados.
-* A autenticação implementada é simples e fixa, sendo recomendada apenas para ambiente de desenvolvimento.
-* O sistema pode ser expandido futuramente para incluir:
-
-  * Banco de dados
-  * Autenticação avançada
-  * Novas funcionalidades
-  * Melhorias de segurança
+## Autor
+**Lucas Rodrigues Fernandes** · [LinkedIn](link-do-linkedin)
