@@ -1,11 +1,11 @@
-# 🖥️ TechStock – Controle de Estoque de TI
+# TechStock – Controle de Estoque de TI
 
 Sistema web para controlar o estoque de equipamentos de TI, feito em **Python com Flask** como projeto do curso Técnico em Informática.
 
-🔗 **Demonstração:** (https://techstock-nqhm.onrender.com)
+**Demonstração:** (https://techstock-nqhm.onrender.com)
 *(o primeiro acesso pode levar até 1 minuto para carregar)*
 
-🔑 **Acesso de demonstração:** usuário `admin` · senha `1234`
+**Acesso de demonstração:** usuário `admin` · senha `1234`
 
 ![Tela de estoque](docs/print-estoque.png)
 
