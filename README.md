@@ -50,5 +50,5 @@ Depois é só abrir `http://127.0.0.1:5000/` e entrar com o usuário de demonstr
 - Cadastro de usuários com senha criptografada
 - Relatórios de vendas e de estoque
 ## Autor
-**Lucas Rodrigues Fernandes** · [LinkedIn](link-do-linkedin)
+**Lucas Fernandes** · [LinkedIn](link-do-linkedin)
  
