@@ -2,7 +2,7 @@
 
 Sistema web para controlar o estoque de equipamentos de TI, feito em **Python com Flask** como projeto do curso Técnico em Informática.
 
-🔗 **Demonstração:** [link do Render]
+🔗 **Demonstração:** (https://techstock-nqhm.onrender.com)
 *(o primeiro acesso pode levar até 1 minuto para carregar)*
 
 🔑 **Acesso de demonstração:** usuário `admin` · senha `1234`
